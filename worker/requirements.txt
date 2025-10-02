@@ -1,0 +1,7 @@
+celery[redis]
+psycopg2-binary
+redis
+google-generativeai
+sentence-transformers
+numpy
+python-dotenv

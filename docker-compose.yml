@@ -1,0 +1,68 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:15
+    restart: always
+    env_file: .env
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+
+  redis:
+    image: redis:7
+    restart: always
+    ports:
+      - "6379:6379"
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    restart: always
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  web:
+    build: ./web
+    restart: always
+    volumes:
+      - ./web/app:/app/app   # hot reload del código
+    env_file: .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - redis
+      - rabbitmq
+
+  worker:
+    build: ./worker
+    restart: always
+    volumes:
+      - ./worker:/app
+    env_file: .env
+    depends_on:
+      - postgres
+      - redis
+      - rabbitmq
+
+  loader:
+    build: ./loader
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      - postgres
+
+  traffic:
+    build: ./traffic
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+      - ./results:/app/results
+    depends_on:
+      - web
+
+volumes:
+  pgdata:
