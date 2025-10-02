@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 Tarea 1 Sist. Distribuidos [Vicente Lagos (Sección 2)]
 
 En la misma carpeta del proyecto se encuentra el script utilizado para depurar y dejar en 10.000 el csv utilizado.
@@ -41,3 +42,7 @@ docker compose run --rm traffic python generator_db.py \
 # 9. Analizar resultados de tráfico (Script ideado e implementado para obtener gráfico de los resultados [SIN UTILIZAR])
 docker compose run --rm analysis python analyze_results.py
 
+=======
+# Tarea1SistDist
+Tarea 1 Sistemas Distribuidos
+>>>>>>> 8f2299f2a5f6b52576885b4d70b69e32f166c0fd
